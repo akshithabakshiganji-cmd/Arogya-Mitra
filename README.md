@@ -3,6 +3,7 @@
 ## Project info
 
 **URL**: https://lovable.dev/projects/631373b6-401d-4801-852b-d692516fc23f
+deployed project link : https://arogyamitra-five.vercel.app
 
 ## How can I edit this code?
 

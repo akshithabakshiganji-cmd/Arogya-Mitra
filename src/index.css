@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 30 40% 96%;
+    --foreground: 25 30% 20%;
+
+    --card: 30 50% 98%;
+    --card-foreground: 25 30% 20%;
+
+    --popover: 30 50% 98%;
+    --popover-foreground: 25 30% 20%;
+
+    --primary: 25 75% 65%;
+    --primary-foreground: 30 50% 98%;
+
+    --secondary: 30 45% 90%;
+    --secondary-foreground: 25 30% 20%;
+
+    --muted: 30 35% 92%;
+    --muted-foreground: 25 20% 45%;
+
+    --accent: 28 60% 85%;
+    --accent-foreground: 25 40% 25%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 30 50% 98%;
+
+    --success: 142 60% 45%;
+    --success-foreground: 30 50% 98%;
+
+    --warning: 35 80% 55%;
+    --warning-foreground: 30 50% 98%;
+
+    --border: 30 30% 88%;
+    --input: 30 30% 88%;
+    --ring: 25 75% 65%;
+
+    --radius: 0.5rem;
+    
+    --gradient-peach: linear-gradient(135deg, hsl(25 75% 65%) 0%, hsl(30 70% 75%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(30 40% 96%) 0%, hsl(30 50% 98%) 100%);
+    
+    --shadow-sm: 0 1px 2px 0 hsl(25 30% 20% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(25 30% 20% / 0.08);
+    --shadow-lg: 0 10px 15px -3px hsl(25 30% 20% / 0.1);
+    --shadow-elegant: 0 8px 24px -4px hsl(25 75% 65% / 0.15);
+  }
+
+  .dark {
+    --background: 25 30% 12%;
+    --foreground: 30 40% 95%;
+
+    --card: 25 30% 15%;
+    --card-foreground: 30 40% 95%;
+
+    --popover: 25 30% 15%;
+    --popover-foreground: 30 40% 95%;
+
+    --primary: 25 75% 65%;
+    --primary-foreground: 25 30% 12%;
+
+    --secondary: 25 25% 22%;
+    --secondary-foreground: 30 40% 95%;
+
+    --muted: 25 25% 22%;
+    --muted-foreground: 30 20% 60%;
+
+    --accent: 25 25% 22%;
+    --accent-foreground: 25 75% 65%;
+
+    --destructive: 0 60% 40%;
+    --destructive-foreground: 30 40% 95%;
+
+    --success: 142 60% 50%;
+    --success-foreground: 25 30% 12%;
+
+    --warning: 35 80% 55%;
+    --warning-foreground: 25 30% 12%;
+
+    --border: 25 25% 22%;
+    --input: 25 25% 22%;
+    --ring: 25 75% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .gradient-peach {
+    background: var(--gradient-peach);
+  }
+  
+  .gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+  
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+  
+  @keyframes pulse-ring {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 0.5;
+    }
+    50% {
+      transform: scale(1.1);
+      opacity: 0.3;
+    }
+  }
+  
+  .pulse-ring {
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-slide-up {
+    animation: slide-up 0.3s ease-out;
+  }
+}
